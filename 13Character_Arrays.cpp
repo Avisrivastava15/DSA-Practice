@@ -1,0 +1,75 @@
+#include<iostream>
+using namespace std;
+
+char toLowerCase(char ch){
+    if (ch >= 'a' && ch<='z'){
+        return ch;
+    }
+    else{
+        char temp=ch - 'A'+'a';
+        return temp;
+    }
+}
+
+//If not case sensitive
+bool checkPalindrome(char str[],int n){
+   for(int i=0;i < n ;i++){
+        if(str[i] != str[n-i-1]){
+            return 0;
+           }
+    }
+    return 1;
+}
+
+//If case sensitive
+bool checkPalindrome1(char str[],int n){
+   for(int i=0;i < n ;i++){
+        if(toLowerCase(str[i]) != toLowerCase(str[n-i-1])){
+            return 0;
+           }
+    }
+    return 1;
+}
+
+void reverse(char name[],int n){
+    int s=0;
+    int e=n-1;
+    while (s<e){
+        swap(name[s++],name[e--]);
+    }
+}
+
+int getLength(char name[]){
+    int count=0;
+    for (int i=0;name[i]!='\0';i++){
+        count ++;
+    }
+    return count;
+}
+
+int main()
+{
+    char name[20];
+    cout<<"Enter name "<<endl;
+
+    //Input complete sentence
+    // cin.getline(name,20);
+    // cout<<"Your full name is "<<name<<endl;
+
+    cin>>name;
+
+    //name[2]='\0';
+    
+    cout<<"Your name is "<<name<<endl;
+
+    int len=getLength(name);
+    cout<<"Length: "<<len<<endl;
+
+    reverse(name,len);
+    cout<<"Reverse name "<<name<<endl;
+
+    cout<<"Palindrome when case sensitive = "<<checkPalindrome(name,len)<<endl;
+    cout<<"Palindrome irrespective of case sensitive= "<<checkPalindrome1(name,len)<<endl;
+    
+    return 0;
+}
